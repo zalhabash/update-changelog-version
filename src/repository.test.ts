@@ -30,22 +30,22 @@ describe("Repository", () => {
 
 describe("GitHub", () => {
   describe("fromUrl", () => {
-    it("should support git://*", () => {
+    it("should parse git://*", () => {
       const gitUrl = "git://github.com/jamesor/mongoose-versioner";
       expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/jamesor/mongoose-versioner");
     });
 
-    it("should support git://*.git", () => {
+    it("should parse git://*.git", () => {
       const gitUrl = "git://github.com/treygriffith/cellar.git";
       expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/treygriffith/cellar");
     });
 
-    it("should support https://*", () => {
+    it("should parse https://*", () => {
       const gitUrl = "https://github.com/Empeeric/i18n-node";
       expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/Empeeric/i18n-node");
     });
 
-    it("should support https://*.git", () => {
+    it("should parse https://*.git", () => {
       const gitUrl = "https://jpillora@github.com/banchee/tranquil.git";
       expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/banchee/tranquil");
     });
@@ -224,28 +224,28 @@ describe("GitHub", () => {
 
 describe("Bitbucket", () => {
   describe("fromUrl", () => {
-    it("should support git://*", () => {
+    it("should parse git://*", () => {
       const gitUrl = "git@bitbucket.org:alex-e-leon/node-bitbucket-url-from-git.git";
       expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
         "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
       );
     });
 
-    it("should support git://*.git", () => {
+    it("should parse git://*.git", () => {
       const gitUrl = "git://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git";
       expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
         "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
       );
     });
 
-    it("should support https://*", () => {
+    it("should parse https://*", () => {
       const gitUrl = "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git";
       expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
         "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
       );
     });
 
-    it("should support https://*.git", () => {
+    it("should parse https://*.git", () => {
       const gitUrl = "https://alex@bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git";
       expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
         "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
