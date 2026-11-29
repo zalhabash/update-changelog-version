@@ -13,7 +13,6 @@ describe("isGitUrl", () => {
     expect(isGitUrl("git@github.com:user/repo.git")).toBe(true);
     expect(isGitUrl("git+ssh://github.com/user/repo.git")).toBe(true);
     expect(isGitUrl("ssh://git@ssh.github.com:443/user/repo.git")).toBe(true);
-    expect(isGitUrl("git://github.com/user/repo.git")).toBe(true);
   });
 
   it("should return false for invalid git urls", () => {

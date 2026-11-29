@@ -5,11 +5,10 @@ export type GitUrl =
   | `git+https://${string}/${string}`
   | `git@${string}:${string}`
   | `git+ssh://${string}/${string}`
-  | `ssh://git@${string}/${string}`
-  | `git://${string}/${string}`;
+  | `ssh://git@${string}/${string}`;
 
 export function isGitUrl(url: string): url is GitUrl {
-  return /^(https:\/\/|git\+https:\/\/|git@|git\+ssh:\/\/|ssh:\/\/git@|git:\/\/)/.test(url);
+  return /^(https:\/\/|git\+https:\/\/|git@|git\+ssh:\/\/|ssh:\/\/git@)/.test(url);
 }
 
 /**
@@ -24,6 +23,10 @@ export default function gitRemote(cwd: string): GitUrl {
     throw new Error(
       "Unable to determine origin URL for adding to changelog - ensure you have initialized a git repository",
     );
+  }
+
+  if (remoteUrl.startsWith("git://")) {
+    throw new Error("Unencrypted protocol `git://` is not supported.");
   }
 
   if (!isGitUrl(remoteUrl)) {

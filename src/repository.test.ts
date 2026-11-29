@@ -30,16 +30,6 @@ describe("Repository", () => {
 
 describe("GitHub", () => {
   describe("fromUrl", () => {
-    it("should parse git://*", () => {
-      const gitUrl = "git://github.com/jamesor/mongoose-versioner";
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/jamesor/mongoose-versioner");
-    });
-
-    it("should parse git://*.git", () => {
-      const gitUrl = "git://github.com/treygriffith/cellar.git";
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/treygriffith/cellar");
-    });
-
     it("should parse https://*", () => {
       const gitUrl = "https://github.com/Empeeric/i18n-node";
       expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/Empeeric/i18n-node");
@@ -61,7 +51,7 @@ describe("GitHub", () => {
     });
 
     it("should throw error on failure", () => {
-      const gitUrl = "git://github.com/justgord/.git";
+      const gitUrl = "https://github.com/justgord/.git";
       expect(() => GitHub.fromUrl(gitUrl)).toThrow("Invalid GitHub URL");
     });
 
@@ -224,20 +214,6 @@ describe("GitHub", () => {
 
 describe("Bitbucket", () => {
   describe("fromUrl", () => {
-    it("should parse git://*", () => {
-      const gitUrl = "git@bitbucket.org:alex-e-leon/node-bitbucket-url-from-git.git";
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
-    });
-
-    it("should parse git://*.git", () => {
-      const gitUrl = "git://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git";
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
-    });
-
     it("should parse https://*", () => {
       const gitUrl = "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git";
       expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
@@ -265,7 +241,7 @@ describe("Bitbucket", () => {
     });
 
     it("should throw error on failure", () => {
-      const gitUrl = "git://bitbucket.org/alex-e-leon/.git";
+      const gitUrl = "https://bitbucket.org/alex-e-leon/.git";
       expect(() => Bitbucket.fromUrl(gitUrl)).toThrow("Invalid Bitbucket URL");
     });
 
@@ -428,11 +404,6 @@ describe("Bitbucket", () => {
 
 describe("GitLab", () => {
   describe("fromUrl", () => {
-    it("should parse git://gitlab.com/*", () => {
-      const gitUrl = "git://gitlab.com/gitlab-org/gitlab-vscode-extension.git";
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
-    });
-
     it("should parse git@gitlab.com:*", () => {
       const gitUrl = "git@gitlab.com:gitlab-org/gitlab-vscode-extension.git";
       expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
