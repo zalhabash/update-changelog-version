@@ -33,32 +33,32 @@ describe("GitHub", () => {
   describe("fromUrl", () => {
     it("should parse git://*", () => {
       const gitUrl = new GitUrl("git://github.com/jamesor/mongoose-versioner");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/jamesor/mongoose-versioner");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("jamesor", "mongoose-versioner"));
     });
 
     it("should parse git://*.git", () => {
       const gitUrl = new GitUrl("git://github.com/treygriffith/cellar.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/treygriffith/cellar");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("treygriffith", "cellar"));
     });
 
     it("should parse https://*", () => {
       const gitUrl = new GitUrl("https://github.com/Empeeric/i18n-node");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/Empeeric/i18n-node");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("Empeeric", "i18n-node"));
     });
 
     it("should parse https://*.git", () => {
       const gitUrl = new GitUrl("https://jpillora@github.com/banchee/tranquil.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/banchee/tranquil");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("banchee", "tranquil"));
     });
 
     it("should preserve dots in repository names", () => {
       const gitUrl = new GitUrl("https://github.com/my.team/my.repo.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/my.team/my.repo");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("my.team", "my.repo"));
     });
 
     it("should allow trailing slash after .git", () => {
       const gitUrl = new GitUrl("https://github.com/nstringham/update-changelog-version.git/");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("nstringham", "update-changelog-version"));
     });
 
     it("should throw error on failure", () => {
@@ -73,57 +73,57 @@ describe("GitHub", () => {
 
     it("should parse git@github.com:bcoe/thumbd.git", () => {
       const gitUrl = new GitUrl("git@github.com:bcoe/thumbd.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/bcoe/thumbd");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("bcoe", "thumbd"));
     });
 
     it("should parse git@github.com:/bcoe/thumbd.git", () => {
       const gitUrl = new GitUrl("git@github.com:/bcoe/thumbd.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/bcoe/thumbd");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("bcoe", "thumbd"));
     });
 
     it("should parse git@github.com:bcoe/thumbd.git#2.7.0", () => {
       const gitUrl = new GitUrl("git@github.com:bcoe/thumbd.git#2.7.0");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/bcoe/thumbd");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("bcoe", "thumbd"));
     });
 
     it("should parse git+https://github.com/bcoe/thumbd.git", () => {
       const gitUrl = new GitUrl("git+https://github.com/bcoe/thumbd.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/bcoe/thumbd");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("bcoe", "thumbd"));
     });
 
     it("should parse git+ssh://github.com/bcoe/thumbd.git", () => {
       const gitUrl = new GitUrl("git+ssh://github.com/bcoe/thumbd.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/bcoe/thumbd");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("bcoe", "thumbd"));
     });
 
     it("should parse https://EastCloud@github.com/EastCloud/node-websockets.git", () => {
       const gitUrl = new GitUrl("https://EastCloud@github.com/EastCloud/node-websockets.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/EastCloud/node-websockets");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("EastCloud", "node-websockets"));
     });
 
     it("should parse ssh://git@ssh.github.com:443/nstringham/update-changelog-version.git", () => {
       const gitUrl = new GitUrl("ssh://git@ssh.github.com:443/nstringham/update-changelog-version.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("nstringham", "update-changelog-version"));
     });
 
     it("should preserve leading digits in owner names", () => {
       const gitUrl = new GitUrl("git@github.com:123team/project.git");
-      expect(GitHub.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://github.com/123team/project");
+      expect(GitHub.fromUrl(gitUrl)).toStrictEqual(new GitHub("123team", "project"));
     });
 
     it("should parse https://github.com/nstringham/update-changelog-version/tree/v1.0.0", () => {
       const url = new GitUrl("https://github.com/nstringham/update-changelog-version/tree/v1.0.0");
-      expect(GitHub.fromUrl(url).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
+      expect(GitHub.fromUrl(url)).toStrictEqual(new GitHub("nstringham", "update-changelog-version"));
     });
 
     it("should parse https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD", () => {
       const url = new GitUrl("https://github.com/nstringham/update-changelog-version/compare/v1.0.0..HEAD");
-      expect(GitHub.fromUrl(url).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
+      expect(GitHub.fromUrl(url)).toStrictEqual(new GitHub("nstringham", "update-changelog-version"));
     });
 
     it("should parse ignore url fragments", () => {
       const url = new GitUrl("https://github.com/nstringham/update-changelog-version#readme");
-      expect(GitHub.fromUrl(url).getRepositoryUrl()).toBe("https://github.com/nstringham/update-changelog-version");
+      expect(GitHub.fromUrl(url)).toStrictEqual(new GitHub("nstringham", "update-changelog-version"));
     });
   });
 
@@ -243,42 +243,32 @@ describe("Bitbucket", () => {
   describe("fromUrl", () => {
     it("should parse git://*", () => {
       const gitUrl = new GitUrl("git@bitbucket.org:alex-e-leon/node-bitbucket-url-from-git.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should parse git://*.git", () => {
       const gitUrl = new GitUrl("git://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should parse https://*", () => {
       const gitUrl = new GitUrl("https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should parse https://*.git", () => {
       const gitUrl = new GitUrl("https://alex@bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should preserve dots in repository names", () => {
       const gitUrl = new GitUrl("https://bitbucket.org/my.team/my.repo.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://bitbucket.org/my.team/my.repo");
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("my.team", "my.repo"));
     });
 
     it("should allow trailing slash after .git", () => {
       const gitUrl = new GitUrl("https://bitbucket.org/nstringham/update-changelog-version.git/");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/nstringham/update-changelog-version",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("nstringham", "update-changelog-version"));
     });
 
     it("should throw error on failure", () => {
@@ -293,63 +283,47 @@ describe("Bitbucket", () => {
 
     it("should parse git@bitbucket.org:/alex-e-leon/node-bitbucket-url-from-git.git", () => {
       const gitUrl = new GitUrl("git@bitbucket.org:/alex-e-leon/node-bitbucket-url-from-git.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should parse git@bitbucket.org:bcoe/thumbd.git#2.7.0", () => {
       const gitUrl = new GitUrl("git@bitbucket.org:alex-e-leon/node-bitbucket-url-from-git.git#2.7.0");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should parse git+https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git", () => {
       const gitUrl = new GitUrl("git+https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should parse git+ssh://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git", () => {
       const gitUrl = new GitUrl("git+ssh://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should parse git+ssh://altssh.bitbucket.org:433/alex-e-leon/node-bitbucket-url-from-git.git", () => {
       const gitUrl = new GitUrl("git+ssh://altssh.bitbucket.org:433/alex-e-leon/node-bitbucket-url-from-git.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/alex-e-leon/node-bitbucket-url-from-git",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("alex-e-leon", "node-bitbucket-url-from-git"));
     });
 
     it("should preserve leading digits in workspace names", () => {
       const gitUrl = new GitUrl("git@bitbucket.org:123team/project.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://bitbucket.org/123team/project");
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("123team", "project"));
     });
 
     it("should parse git@altssh.bitbucket.org:nstringham/update-changelog-version.git", () => {
       const gitUrl = new GitUrl("git@altssh.bitbucket.org:nstringham/update-changelog-version.git");
-      expect(Bitbucket.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/nstringham/update-changelog-version",
-      );
+      expect(Bitbucket.fromUrl(gitUrl)).toStrictEqual(new Bitbucket("nstringham", "update-changelog-version"));
     });
 
     it("should parse https://bitbucket.org/nstringham/update-changelog-version", () => {
       const url = new GitUrl("https://bitbucket.org/nstringham/update-changelog-version");
-      expect(Bitbucket.fromUrl(url).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/nstringham/update-changelog-version",
-      );
+      expect(Bitbucket.fromUrl(url)).toStrictEqual(new Bitbucket("nstringham", "update-changelog-version"));
     });
 
     it("should parse ignore url fragments", () => {
       const url = new GitUrl("https://bitbucket.org/nstringham/update-changelog-version#readme");
-      expect(Bitbucket.fromUrl(url).getRepositoryUrl()).toBe(
-        "https://bitbucket.org/nstringham/update-changelog-version",
-      );
+      expect(Bitbucket.fromUrl(url)).toStrictEqual(new Bitbucket("nstringham", "update-changelog-version"));
     });
   });
 
@@ -465,52 +439,52 @@ describe("GitLab", () => {
   describe("fromUrl", () => {
     it("should parse git://gitlab.com/*", () => {
       const gitUrl = new GitUrl("git://gitlab.com/gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse git@gitlab.com:*", () => {
       const gitUrl = new GitUrl("git@gitlab.com:gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse https://gitlab.com/*", () => {
       const gitUrl = new GitUrl("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse http://gitlab.com/*", () => {
       const gitUrl = new GitUrl("http://gitlab.com/gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse git+https://gitlab.com/*", () => {
       const gitUrl = new GitUrl("git+https://gitlab.com/gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse https://username@gitlab.com/*", () => {
       const gitUrl = new GitUrl("https://username@gitlab.com/gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse git@gitlab.com:*", () => {
       const gitUrl = new GitUrl("git@gitlab.com:gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse gitlab.com:*", () => {
       const gitUrl = new GitUrl("gitlab.com:gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse git@gitlab.com:*", () => {
       const gitUrl = new GitUrl("git@gitlab.com:gitlab-org/gitlab-vscode-extension");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse git@gitlab.com:*", () => {
       const gitUrl = new GitUrl("git@gitlab.com:gitlab-org/gitlab-vscode-extension.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should throw error on failure", () => {
@@ -525,33 +499,27 @@ describe("GitLab", () => {
 
     it("should parse nested namespaces in ssh url", () => {
       const gitUrl = new GitUrl("git@gitlab.com:gitlab-org/gitlab-services/design.gitlab.com.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
-      );
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org/gitlab-services", "design.gitlab.com"));
     });
 
     it("should parse nested namespaces in https url", () => {
       const gitUrl = new GitUrl("https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com.git");
-      expect(GitLab.fromUrl(gitUrl).getRepositoryUrl()).toBe(
-        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
-      );
+      expect(GitLab.fromUrl(gitUrl)).toStrictEqual(new GitLab("gitlab-org/gitlab-services", "design.gitlab.com"));
     });
 
     it("should parse web url", () => {
       const url = new GitUrl("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
-      expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(url)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
 
     it("should parse nested namespaces in web url", () => {
       const url = new GitUrl("https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com/-/environments");
-      expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe(
-        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
-      );
+      expect(GitLab.fromUrl(url)).toStrictEqual(new GitLab("gitlab-org/gitlab-services", "design.gitlab.com"));
     });
 
     it("should parse ignore url fragments", () => {
       const url = new GitUrl("https://gitlab.com/gitlab-org/gitlab-vscode-extension/#troubleshooting");
-      expect(GitLab.fromUrl(url).getRepositoryUrl()).toBe("https://gitlab.com/gitlab-org/gitlab-vscode-extension");
+      expect(GitLab.fromUrl(url)).toStrictEqual(new GitLab("gitlab-org", "gitlab-vscode-extension"));
     });
   });
 
@@ -672,17 +640,17 @@ describe("GitLab", () => {
 describe("parseRepositoryUrl", () => {
   it("should parse GitHub URLs", () => {
     const url = "https://github.com/nstringham/update-changelog-version";
-    expect(parseRepositoryUrl(url).getRepositoryUrl()).toBe(url);
+    expect(parseRepositoryUrl(url)).toStrictEqual(new GitHub("nstringham", "update-changelog-version"));
   });
 
   it("should parse Bitbucket URLs", () => {
     const url = "https://bitbucket.org/nstringham/update-changelog-version";
-    expect(parseRepositoryUrl(url).getRepositoryUrl()).toBe(url);
+    expect(parseRepositoryUrl(url)).toStrictEqual(new Bitbucket("nstringham", "update-changelog-version"));
   });
 
   it("should parse GitLab URLs", () => {
     const url = "https://gitlab.com/nstringham/update-changelog-version";
-    expect(parseRepositoryUrl(url).getRepositoryUrl()).toBe(url);
+    expect(parseRepositoryUrl(url)).toStrictEqual(new GitLab("nstringham", "update-changelog-version"));
   });
 
   it("should throw for invalid URLs", () => {
@@ -695,6 +663,26 @@ describe("parseRepositoryUrl", () => {
       new InvalidRepositoryUrlError('Invalid git URL: "undefined"', {
         cause: expect.objectContaining({ message: "Invalid URL", input: "undefined" }),
       }),
+    );
+  });
+});
+
+describe("getRepositoryUrl", () => {
+  it("should get GitHub URLs", () => {
+    const repo = new GitHub("nstringham", "update-changelog-version");
+    expect(repo.getRepositoryUrl()).toStrictEqual("https://github.com/nstringham/update-changelog-version");
+  });
+  it("should get Bitbucket URLs", () => {
+    const repo = new Bitbucket("nstringham", "update-changelog-version");
+    expect(repo.getRepositoryUrl()).toStrictEqual("https://bitbucket.org/nstringham/update-changelog-version");
+  });
+  it("should get GitHub URLs", () => {
+    const repo = new GitLab("nstringham", "update-changelog-version");
+    expect(repo.getRepositoryUrl()).toStrictEqual("https://gitlab.com/nstringham/update-changelog-version");
+
+    const nestedRepo = new GitLab("gitlab-org/gitlab-services", "design.gitlab.com");
+    expect(nestedRepo.getRepositoryUrl()).toStrictEqual(
+      "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
     );
   });
 });
